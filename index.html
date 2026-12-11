@@ -145,8 +145,8 @@ const KEY='dakary-gestion', $=id=>document.getElementById(id);
 const VISTAS={resumen:'📊 Dashboard',facturas:'🧾 Factura de venta',fcompras:'📥 Factura de compra',ventas:'💰 Ventas',compras:'🛒 Compras',produccion:'🏭 Producción',inventario:'📦 Inventario',gastos:'💵 Gastos y caja',resultados:'📈 Estado de resultados',balance:'⚖️ Balance general'};
 let db={prods:[],movs:[]},borrador=[],ver='',borradorC=[],verC='',sub='mp',edit='',foto='';
 // --- Nube (Supabase): pega aquí los dos datos de tu proyecto ---
-const SUPA_URL='PEGA_AQUI_TU_PROJECT_URL',SUPA_KEY='PEGA_AQUI_TU_ANON_KEY';
-const CONFIG=!SUPA_URL.startsWith('PEGA');
+const SUPA_URL='https://hzyznyokaxnfxrpqywfi.supabase.co',SUPA_KEY='PEGA_AQUI_TU_CLAVE_PUBLICA';
+const CONFIG=!SUPA_URL.startsWith('PEGA')&&!SUPA_KEY.startsWith('PEGA');
 if(CONFIG&&!window.supabase)alert('No se pudo cargar la conexión a la nube. Revisa tu internet y recarga.');
 const NUBE=CONFIG&&!!window.supabase;
 const leerLocal=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
