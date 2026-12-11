@@ -144,7 +144,7 @@ aside .marca p,footer small{font-family:Quicksand,system-ui,sans-serif}
 const KEY='dakary-gestion', $=id=>document.getElementById(id);
 const VISTAS={resumen:'📊 Dashboard',facturas:'🧾 Factura de venta',fcompras:'📥 Factura de compra',ventas:'💰 Ventas',compras:'🛒 Compras',produccion:'🏭 Producción',inventario:'📦 Inventario',gastos:'💵 Gastos y caja',resultados:'📈 Estado de resultados',balance:'⚖️ Balance general'};
 let db={prods:[],movs:[]},borrador=[],ver='',borradorC=[],verC='',sub='mp',edit='',foto='';
-// --- Nube (Supabase): pega aquí los dos datos de tu proyecto ---
+
 const SUPA_URL='https://hzyznyokaxnfxrpqywfi.supabase.co',SUPA_KEY='sb_publishable_OCI8wDiItg-D8CT9-28grg_97ft2ahA';
 const CONFIG=!SUPA_URL.startsWith('PEGA')&&!SUPA_KEY.startsWith('PEGA');
 if(CONFIG&&!window.supabase)alert('No se pudo cargar la conexión a la nube. Revisa tu internet y recarga.');
@@ -160,7 +160,7 @@ const un=id=>esc(db.prods.find(p=>p.id===id)?.unidad??'');
 const EFECTOS=[['gasto','Gasto del negocio'],['ingreso','Otro ingreso'],['Aporte del dueño','Aporte del dueño'],['Retiro del dueño','Retiro del dueño'],['Cobro a cliente','Cobro a cliente'],['Pago a proveedor','Pago a proveedor'],['Préstamo recibido','Préstamo recibido'],['Pago de préstamo','Pago de préstamo'],['Compra de equipo','Compra de equipo'],['Pago de ISV','Pago de ISV'],['Aplicar ISV de compras','Aplicar ISV de compras']];
 const nom=id=>esc(db.prods.find(p=>p.id===id)?.nombre??'');
 
-// Recorre los movimientos en orden de fecha y calcula todos los saldos
+
 function calc(movs,desde='',hasta='9999'){
   const s={caja:0,cxc:0,cxp:0,equipo:0,prestamo:0,capital:0,util:0,isv:0,isvc:0,ventas:0,costo:0,gastos:0,otros:0,porcat:{},ajuste:0,stock:{},det:{},error:''};
   const pagar=(m,t)=>m.pago==='Crédito'?s.cxp+=t:s.caja-=t;
@@ -231,7 +231,7 @@ const tabla=(cab,filas)=>filas.length?(filas.length>5?'<input class="buscar" pla
 const cuentas=f=>`<table>${f.map(([t,v,tot])=>`<tr class="${tot?'t':''}"><td>${t}</td><td class="n ${v<-.005?'no':''}">${L(v)}</td></tr>`).join('')}</table>`;
 const borrar=id=>`<button data-del="${id}">Borrar</button>`;
 
-// Menú con indicador que se estira hasta la opción elegida
+
 let vistaAnt='';
 function menu(v){
   const nav=$('nav');
@@ -247,7 +247,7 @@ function menu(v){
     const largo={left,top,width:Math.max(ini.left+ini.width,fin.left+fin.width)-left,height:Math.max(ini.top+ini.height,fin.top+fin.height)-top};
     p.animate([px(ini),px(largo),px(fin)],{duration:420,easing:'ease-in-out'});
   }
-  // Las entradas solo se animan al cambiar de apartado, no al guardar
+  
   $('vista').classList.toggle('entra',cambio);
   vistaAnt=v;
 }
@@ -399,7 +399,6 @@ $('vista').addEventListener('submit',e=>{
   }else if(!agregar({id,tipo,...x}))return;
   guardar();
 });
-// Al elegir un producto en ventas, sugiere su precio
 $('vista').addEventListener('change',e=>{
   if(e.target.name==='prod'&&e.target.form.id==='venta')e.target.form.valor.value=db.prods.find(p=>p.id===e.target.value)?.precio||'';
 });
@@ -458,7 +457,6 @@ $('vista').addEventListener('input',e=>{
   const q=$('fq').value.toLowerCase(),c=$('fc').value;
   document.querySelectorAll('.inv tr[data-cat]').forEach(f=>f.hidden=!f.textContent.toLowerCase().includes(q)||(c&&f.dataset.cat!==c));
 });
-// Reduce la imagen antes de guardarla para no llenar el navegador
 $('vista').addEventListener('change',async e=>{
   if(e.target.id!=='foto'||!e.target.files[0])return;
   try{
@@ -517,7 +515,7 @@ async function entrar(session){
   $('pie').textContent='Los datos se sincronizan en tu cuenta.';
   const r=await bajar(true);
   if(r==='vacio'){
-    // Primera vez: sube los datos que ya tenías en este navegador
+
     db=leerLocal()||db;
     const {error}=await sb.from('app_state').insert({user_id:uid,data:db,version:1});
     if(error)estadoNube('⚠ No se pudo crear tu espacio en la nube: '+error.message);
@@ -535,7 +533,7 @@ if(NUBE){
     entrar(data.session);
   };
   $('salir').onclick=async()=>{await sb.auth.signOut();location.reload()};
-  // Al volver a esta pestaña, trae lo que hayas guardado desde otro lugar
+ 
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&uid&&!subiendo&&!pendiente)bajar(false)});
   sb.auth.getSession().then(({data})=>data.session?entrar(data.session):($('login').style.display='grid'));
 }else pintar();
